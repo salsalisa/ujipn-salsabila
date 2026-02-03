@@ -9,7 +9,6 @@
 </head>
 <body>
 
-    @yield('content')
 
     <div class="container">
         <main class="main" style="margin:auto; max-width:1100px;">
@@ -20,7 +19,6 @@
                         <h1>Dashboard Siswa</h1>
                     </a>
                 </div>
-
                 <div class="user-menu">
                     <div class="user-trigger" onclick="toggleDropdown()">
                         <i class="fa-solid fa-user-circle"></i>
@@ -42,6 +40,7 @@
                     </div>
                 </div>
             </div>
+                @yield('content')
         </main>
     </div>
 

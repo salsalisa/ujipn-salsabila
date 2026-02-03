@@ -39,5 +39,25 @@ class DashboardController extends Controller
                 'kategori' => Kategori::all(),
         ];
         return view('siswa.form-aspirasi', $data);
+    } 
+
+    public function simpanAspirasi(Request $request)
+    {
+        $validateData = $request->validate([
+            'siswa_id' => 'required',
+            'kategori_id' => 'required',
+            'judul' => 'required',
+            'isi' => 'required',
+        ], [
+            'siswa_id' => 'Id siswa tidak ditemukan!',
+            'kategori_id' => 'Kategori harus dipilih!',
+            'judul' => 'Judul harus diisi!',
+            'isi' => 'Isi pesan/aduan harus diisi!',
+        ]);
+
+        $validateData['status'] = 'menunggu';
+
+        Aspirasi::create($validateData);
+        return redirect()->route('siswa.dashboard');
     }
 }
