@@ -59,7 +59,7 @@
                     </div>
                 </div>
                 <div class="d-flex justify-content-between">
-                    <button type="submit" class="btn btn-succes"><i class="fas fa-save"></i>Proses Ajuan</button>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-save"></i>Proses Ajuan</button>
                     <a href="{{ route('siswa.dashboard') }}" class="btn btn-secondary"><i class="fas fa-close"></i>Cancel</a>
                 </div>
             </form>

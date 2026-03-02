@@ -1,11 +1,14 @@
 <?php
 
+use App\Http\Controllers\Admin\AspirasiController;
+use App\Http\Controllers\Admin\DashboardController as DashboardAdmin;
+use App\Http\Controllers\Admin\KategoriController;
+use App\Http\Controllers\Admin\LaporanController;
+use App\Http\Controllers\Admin\SiswaController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Siswa\DashboardController as DashboardSiswa;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\Admin\SiswaController;
-use App\Http\Controllers\Admin\DashboardController as DashboardAdmin;
-use App\Http\Controllers\Siswa\DashboardController as DashboardSiswa;
 
 Route::get('/', function () {
     // cek apakah dia login atau tidak
@@ -34,11 +37,37 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/siswa/delete/{siswa}', [SiswaController::class, 'delete'])->name('hapus-siswa'); // route model binding
     Route::get('/siswa/edit/{siswa}', [SiswaController::class, 'edit'])->name('form-edit-siswa'); // route model binding
     Route::put('/siswa', [SiswaController::class, 'update'])->name('edit-siswa');
+
+    
+    // kelola data kategori
+    Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori');
+    Route::get('/form-kategori', [KategoriController::class, 'create'])->name('form-kategori');
+    Route::post('/kategori', [KategoriController::class, 'store'])->name('tambah-kategori');
+    Route::get('/kategori/edit/{kategori}', [KategoriController::class, 'edit'])->name('form-edit-kategori');
+    Route::put('/kategori', [KategoriController::class, 'update'])->name('edit-kategori');
+    Route::get('/kategori/delete/{kategori}', [KategoriController::class, 'delete'])->name('hapus-kategori');
+
+
+     // kelola data aspirasi
+    Route::get('/aspirasi', [AspirasiController::class, 'index'])->name('aspirasi');
+    Route::post('/get-aspirasi', [AspirasiController::class, 'getTanggapanAspirasi'])->name('get-aspirasi');
+    Route::post('/tanggapan', [AspirasiController::class, 'addTanggapan'])->name('tanggapan');
+    Route::get('/aspirasi/delete/{aspirasi}', [AspirasiController::class, 'delete'])->name('hapus-aspirasi');
+
+
+    // laporan aspirasi
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan');
+    Route::get('/laporan/cetak', [LaporanController::class, 'cetak'])->name('cetak-laporan');
 });
+
 
 // Routing untuk siswa
 Route::middleware(['auth', 'role:siswa'])->prefix('siswa')->name('siswa.')->group(function () {
     Route::get('/dashboard', [DashboardSiswa::class, 'index'])->name('dashboard');
     Route::get('/aspirasi', [DashboardSiswa::class, 'tambahAspirasi'])->name('tambah-aspirasi');
     Route::post('/aspirasi', [DashboardSiswa::class, 'simpanAspirasi'])->name('proses-tambah');
+    Route::get('/aspirasi/edit/{aspirasi}', [DashboardSiswa::class, 'editAspirasi'])->name('edit-aspirasi');
+    Route::put('/aspirasi', [DashboardSiswa::class, 'updateAspirasi'])->name('proses-edit');
+    Route::get('/aspirasi/delete/{aspirasi}', [DashboardSiswa::class, 'hapusAspirasi'])->name('hapus-aspirasi');
 });
+
